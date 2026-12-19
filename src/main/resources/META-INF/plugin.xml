@@ -1,0 +1,73 @@
+<idea-plugin>
+    <id>com.yuraw.chatgptdesktop</id>
+    <name>ChatGPT Desktop Launcher</name>
+    <vendor email="ktornax1@gmail.com">yuraw</vendor>
+
+    <description><![CDATA[
+        <p>
+        Opens the <a href="https://chatgpt.com/download">ChatGPT desktop app</a> on a new local
+        chat for the current project, from a button in the Project view toolbar.
+        </p>
+
+        <p>The button opens a dropdown with:</p>
+        <ul>
+          <li><b>Run ChatGPT Desktop</b> opens a new local chat in the ChatGPT app with the
+              project folder as its workspace.</li>
+          <li><b>Create .codex</b> creates a <code>.codex</code> folder in the
+              project root.</li>
+          <li><b>Run in Parent Folder</b> is a check box, off by default: when it
+              is on, Run ChatGPT Desktop opens ChatGPT one level above the project
+              folder. The choice is saved per project.</li>
+        </ul>
+
+        <p><b>Requirements</b></p>
+        <ul>
+          <li>The ChatGPT desktop app with Codex built in (the app that handles
+              <code>codex://</code> links), installed and signed in. ChatGPT Classic is not
+              supported.</li>
+          <li>If the folder is not yet one of your ChatGPT projects, ChatGPT adds it as a
+              new project.</li>
+        </ul>
+
+        <p>
+        Tested on Windows. macOS and Linux are supported but not yet tested.
+        </p>
+
+        <p>
+        This is an unofficial plugin and is not affiliated with or endorsed by
+        OpenAI.
+        </p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <p><b>1.0.0</b></p>
+        <ul>
+          <li>Initial release.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.ChatGptDesktopBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="com.yuraw.chatgptdesktop.settings.ChatGptDesktopSettingsState"/>
+    </extensions>
+
+    <actions>
+        <group id="ChatGptDesktop.MainGroup"
+               icon="/icons/chatgpt.svg"
+               popup="true">
+            <add-to-group group-id="ProjectViewToolbar" anchor="first"/>
+
+            <action id="ChatGptDesktop.RunChatGptDesktop"
+                    class="com.yuraw.chatgptdesktop.action.RunChatGptDesktopAction"/>
+            <separator/>
+            <action id="ChatGptDesktop.CreateCodexFolder"
+                    class="com.yuraw.chatgptdesktop.action.CreateCodexFolderAction"/>
+            <separator/>
+            <action id="ChatGptDesktop.RunInParentFolder"
+                    class="com.yuraw.chatgptdesktop.action.RunInParentFolderAction"/>
+        </group>
+    </actions>
+</idea-plugin>

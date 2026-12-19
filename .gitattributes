@@ -1,0 +1,5 @@
+# The wrapper scripts must keep their native line endings on any checkout:
+# a CRLF gradlew fails on Linux CI, an LF gradlew.bat can misbehave in cmd.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

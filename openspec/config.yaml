@@ -1,0 +1,50 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+context: |
+  ChatGPT Desktop Launcher is a plugin for IntelliJ IDEA (and other IntelliJ-based IDEs).
+  It adds a button that opens the ChatGPT desktop app (the app with Codex built in) on a new
+  local chat for the current project straight from the IDE in one action, so the user doesn't
+  have to start the app and pick the folder manually. It is unofficial and not affiliated with
+  OpenAI.
+
+  It is a port of the sibling plugin Claude Desktop Launcher
+  (D:\ProgrammingYurii\IdeaPlugin\ClaudeDesktopLauncher\ClaudeDesktopLauncher) and keeps its
+  structure and behavior unless a change says otherwise.
+
+  Features:
+  - Run ChatGPT Desktop: opens ChatGPT on a new local chat with the project folder as the
+    workspace.
+  - Create .codex folder: creates the `.codex` folder in the project.
+  - Run in Parent Folder: a per-project setting that opens ChatGPT one level above the
+    project folder.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
