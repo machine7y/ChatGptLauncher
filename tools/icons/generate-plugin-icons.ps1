@@ -1,7 +1,7 @@
 # Generates the plugin's icons: a simplified ChatGPT knot (five interlocking capsule loops) inside a
-# Windows-style desktop window (plain outline, thicker top edge, no window buttons). The window is the
-# same as in the sibling plugin Claude Desktop Launcher. Each icon comes in two variants: gray for the
-# light IDE theme and white for the dark one (the IDE picks the *_dark.svg file on a dark theme).
+# Windows-style desktop window (plain outline, thicker top edge, no window buttons). Each icon comes in
+# two variants: gray for the light IDE theme and white for the dark one (the IDE picks the *_dark.svg
+# file on a dark theme).
 #
 # Writes:
 #   src/main/resources/icons/chatgpt.svg             - 16x16 toolbar button icon, light theme

@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Toolbar button icon
-The plugin's toolbar button SHALL show a simplified ChatGPT knot inside a Windows-style desktop window: the window of the sibling plugin Claude Desktop Launcher (a plain rectangle outline with a thicker top edge and no window buttons), with five interlocking capsule loops around a pentagonal hole centered in the window body in place of the Claude star. The window and the knot MUST use one color.
+The plugin's toolbar button SHALL show a simplified ChatGPT knot inside a Windows-style desktop window: a plain rectangle outline with a thicker top edge and no window buttons, with five interlocking capsule loops around a pentagonal hole centered in the window body. The window and the knot MUST use one color.
 
 #### Scenario: Button in the Project view toolbar
 - **WHEN** the user opens a project and looks at the Project view toolbar

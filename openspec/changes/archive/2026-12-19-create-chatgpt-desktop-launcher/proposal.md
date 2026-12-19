@@ -2,16 +2,14 @@
 
 ## Why
 
-Claude Desktop Launcher opens the Claude Desktop app for the current project in one click from the
-IDE. The same is wanted for the ChatGPT desktop app, which now has Codex built in and can start a
+Opening the ChatGPT desktop app for the current project should take one click from the IDE. The app now has Codex built in and can start a
 new local chat in a given folder through the documented link `codex://threads/new?path=<folder>`.
 Without a plugin the user has to start ChatGPT and pick the project folder by hand every time.
 
 ## What Changes
 
-- New IntelliJ Platform plugin **ChatGPT Desktop Launcher** (id `com.yuraw.chatgptdesktop`),
-  a port of Claude Desktop Launcher with the same structure, build setup and behavior, retargeted
-  at the ChatGPT desktop app. Unofficial, not affiliated with or endorsed by OpenAI.
+- New IntelliJ Platform plugin **ChatGPT Desktop Launcher** (id `com.yuraw.chatgptdesktop`)
+  for the ChatGPT desktop app. Unofficial, not affiliated with or endorsed by OpenAI.
 - A button, first in the Project view toolbar, opens a dropdown:
   - **Run ChatGPT Desktop** opens `codex://threads/new?path=<encoded absolute folder>`: a new
     local chat with the launch folder as the workspace, and no prompt.
@@ -27,7 +25,7 @@ Without a plugin the user has to start ChatGPT and pick the project folder by ha
   `chatgpt-desktop-launcher-<version>.zip` to GitHub Releases and, opt-in, to JetBrains
   Marketplace. The plugin has no Marketplace ID yet, so the upload uses a placeholder and cannot
   reach another plugin's entry.
-- README, CLAUDE.md, LICENSE (MIT) and `.gitignore`, as in Claude Desktop Launcher.
+- README, CLAUDE.md, LICENSE (MIT) and `.gitignore`.
 
 Out of scope: the old "ChatGPT Classic" app (it has no documented way to open a folder),
 passing a prompt to the new chat, a settings page, README screenshots (they need the plugin

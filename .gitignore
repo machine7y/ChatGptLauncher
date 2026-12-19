@@ -23,6 +23,7 @@ desktop.ini
 
 # Claude Code: personal settings stay local; skill sync metadata is machine-specific
 .claude/settings.local.json
+CLAUDE.local.md
 .claude/skills/*/metadata.txt
 
 # Personal notes

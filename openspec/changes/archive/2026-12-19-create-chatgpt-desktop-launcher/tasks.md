@@ -2,7 +2,7 @@
 
 ## 1. Project scaffolding
 
-- [x] 1.1 Copy the Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`) from Claude Desktop Launcher; add `settings.gradle.kts` (`rootProject.name = "chatgpt-desktop-launcher"`), `build.gradle.kts` (same plugins, platform, test dependencies and task settings as the Claude plugin) and `.gitignore`; verify `gradlew.bat help` succeeds
+- [x] 1.1 Copy the Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`, Gradle 8.10.2); add `settings.gradle.kts` (`rootProject.name = "chatgpt-desktop-launcher"`), `build.gradle.kts` (IntelliJ Gradle plugin, platform 2023.3, JUnit and AssertJ test dependencies) and `.gitignore`; verify `gradlew.bat help` succeeds
 - [x] 1.2 Add `src/main/resources/META-INF/plugin.xml` (id `com.yuraw.chatgptdesktop`, name "ChatGPT Desktop Launcher", unofficial note, change notes 1.0.0), `messages/ChatGptDesktopBundle.properties` and `ChatGptDesktopBundle`; verify `gradlew.bat compileJava` succeeds
 
 ## 2. Link and launch directory
@@ -29,7 +29,7 @@
 
 ## 6. CI/CD
 
-- [x] 6.1 Add `.github/workflows/ci.yml` and `.github/workflows/release.yml` adapted from the Claude plugin (asset `chatgpt-desktop-launcher-<version>.zip`, `pluginId=MARKETPLACE_PLUGIN_ID_TODO` with a comment on how to replace it); verify no `37500` or `36306` remains and the YAML parses
+- [x] 6.1 Add `.github/workflows/ci.yml` and `.github/workflows/release.yml` (asset `chatgpt-desktop-launcher-<version>.zip`, `pluginId=MARKETPLACE_PLUGIN_ID_TODO` with a comment on how to replace it); verify the workflow names no other plugin's Marketplace ID and the YAML parses
 
 ## 7. Documentation
 

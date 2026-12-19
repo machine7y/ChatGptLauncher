@@ -16,10 +16,6 @@ context: |
   have to start the app and pick the folder manually. It is unofficial and not affiliated with
   OpenAI.
 
-  It is a port of the sibling plugin Claude Desktop Launcher
-  (D:\ProgrammingYurii\IdeaPlugin\ClaudeDesktopLauncher\ClaudeDesktopLauncher) and keeps its
-  structure and behavior unless a change says otherwise.
-
   Features:
   - Run ChatGPT Desktop: opens ChatGPT on a new local chat with the project folder as the
     workspace.

@@ -2,15 +2,12 @@
 
 ## Why
 
-The current icon (a green chat bubble inside a window) does not look like the sibling plugin Claude
-Desktop Launcher and is hard to connect with ChatGPT at a glance. The user wants the same window as
-in the Claude plugin, with a simplified ChatGPT symbol in place of the Claude star, and icons that
-follow the IDE theme.
+The current icon (a green chat bubble inside a window) is hard to connect with ChatGPT at a glance.
+The user wants a simplified ChatGPT symbol inside the window, and icons that follow the IDE theme.
 
 ## What Changes
 
-- The toolbar button icon and the plugin logo show the window of Claude Desktop Launcher (plain
-  outline, thicker top edge) with a simplified ChatGPT knot inside: five interlocking capsule loops
+- The toolbar button icon and the plugin logo show a window (plain outline, thicker top edge) with a simplified ChatGPT knot inside: five interlocking capsule loops
   around a pentagonal hole. This reverses the earlier rule that the icon must not reproduce the
   OpenAI / ChatGPT logo; the decision is the user's.
 - Each icon gets two variants: gray `#6C707E` for the light theme (`chatgpt.svg`, `pluginIcon.svg`)

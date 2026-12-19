@@ -112,7 +112,7 @@ The Marketplace token SHALL be available only to the step that uploads to Market
 - **THEN** the token value is not present in their environment
 
 ### Requirement: Marketplace upload targets only this plugin's entry
-The Marketplace upload MUST NOT be addressed to the entry of any other plugin, such as Claude Desktop Launcher (ID `37500`) or Claude Code Launcher (ID `36306`). Until this plugin's own Marketplace ID is configured, an upload SHALL fail and publish nothing to Marketplace.
+The Marketplace upload MUST NOT be addressed to the entry of any other plugin. Until this plugin's own Marketplace ID is configured, an upload SHALL fail and publish nothing to Marketplace.
 
 #### Scenario: ID not configured yet
 - **WHEN** the release workflow runs with the Marketplace option on before the plugin's Marketplace ID is set
@@ -120,4 +120,4 @@ The Marketplace upload MUST NOT be addressed to the entry of any other plugin, s
 
 #### Scenario: Other plugins are untouched
 - **WHEN** any release of ChatGPT Desktop Launcher runs with the Marketplace option on
-- **THEN** no upload is addressed to the entry `37500` or `36306`
+- **THEN** no upload is addressed to the entry of another plugin

@@ -50,7 +50,7 @@ runs on.
 
 ### Option 1: Install the prebuilt zip
 
-1. Open the [Releases](<github-url>/releases)
+1. Open the [Releases](https://github.com/machine7y/ChatGptLauncher/releases)
    page and download `chatgpt-desktop-launcher-<version>.zip` from the latest release.
    Don't unpack it.
 2. In the IDE, open **Settings → Plugins** (on macOS, **Settings** is under the
@@ -68,7 +68,7 @@ right version.
 1. Clone the repository:
 
    ```sh
-   git clone <github-url>.git
+   git clone https://github.com/machine7y/ChatGptLauncher.git
    cd ChatGptLauncher
    ```
 
