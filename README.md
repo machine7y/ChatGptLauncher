@@ -100,7 +100,7 @@ The toolbar icon and the plugin logo are generated. To change them, edit and
 run:
 
 ```sh
-powershell -File tools/icons/generate-plugin-icons.ps1
+powershell -ExecutionPolicy Bypass -File tools/icons/generate-plugin-icons.ps1
 ```
 
 ## Releasing

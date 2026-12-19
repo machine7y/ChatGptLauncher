@@ -1,42 +1,58 @@
-# Generates the plugin's icons: a green speech bubble inside a Windows-style desktop window
-# (plain outline, thicker top edge, no window buttons). The OpenAI logo is deliberately not used.
+# Generates the plugin's icons: a simplified ChatGPT knot (five interlocking capsule loops) inside a
+# Windows-style desktop window (plain outline, thicker top edge, no window buttons). The window is the
+# same as in the sibling plugin Claude Desktop Launcher. Each icon comes in two variants: gray for the
+# light IDE theme and white for the dark one (the IDE picks the *_dark.svg file on a dark theme).
 #
 # Writes:
-#   src/main/resources/icons/chatgpt.svg        - 16x16 toolbar button icon
-#   src/main/resources/META-INF/pluginIcon.svg  - 40x40 plugin logo, the same drawing scaled 2.5x
+#   src/main/resources/icons/chatgpt.svg             - 16x16 toolbar button icon, light theme
+#   src/main/resources/icons/chatgpt_dark.svg        - 16x16 toolbar button icon, dark theme
+#   src/main/resources/META-INF/pluginIcon.svg       - 40x40 plugin logo, light theme
+#   src/main/resources/META-INF/pluginIcon_dark.svg  - 40x40 plugin logo, dark theme
 #
-# Run from anywhere: powershell -File tools/icons/generate-plugin-icons.ps1
+# Run from anywhere: powershell -ExecutionPolicy Bypass -File tools/icons/generate-plugin-icons.ps1
 
 $ErrorActionPreference = 'Stop'
 
-# ChatGPT green: mid-tone, so it reads on both light and dark IDE toolbars.
-$color = '#10A37F'
+# Light theme: the gray of the IDE's own New UI icons. Dark theme: white.
+$lightColor = '#6C707E'
+$darkColor = '#FFFFFF'
 $resources = Join-Path $PSScriptRoot '..\..\src\main\resources'
 
-$drawing = @"
+# One loop of the knot, drawn around the origin; the drawing repeats it every 72 degrees.
+$loop = '<rect x="1" y="-4" width="2.6" height="4.8" rx="1.3"'
+$loops = (0, 72, 144, 216, 288 | ForEach-Object {
+    if ($_ -eq 0) { "    $loop/>" } else { "    $loop transform=`"rotate($_)`"/>" }
+}) -join "`n"
+
+function Get-Drawing([string] $color) {
+    @"
   <g fill="none" stroke="$color" stroke-width="0.5">
     <rect x="1.25" y="1.25" width="13.5" height="13.5"/>
     <path d="M1 1.5H15" stroke-width="1"/>
   </g>
-  <g fill="$color">
-    <rect x="3.5" y="4.25" width="9" height="6" rx="1.5"/>
-    <path d="M5.25 10 L4.75 12.75 L8 10 Z"/>
+  <g fill="none" stroke="$color" stroke-width="0.8" transform="translate(8 8.25)">
+$loops
   </g>
 "@
+}
 
-$toolbarIcon = @"
+function Get-ToolbarIcon([string] $color) {
+    @"
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-$drawing
+$(Get-Drawing $color)
 </svg>
 "@
+}
 
-$pluginLogo = @"
+function Get-PluginLogo([string] $color) {
+    @"
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
 <g transform="scale(2.5)">
-$drawing
+$(Get-Drawing $color)
 </g>
 </svg>
 "@
+}
 
 # UTF-8 without BOM and with LF line ends, like the rest of the resources.
 function Write-Svg([string] $relativePath, [string] $content) {
@@ -46,5 +62,7 @@ function Write-Svg([string] $relativePath, [string] $content) {
     Write-Output "Wrote $([System.IO.Path]::GetFullPath($path))"
 }
 
-Write-Svg 'icons\chatgpt.svg' $toolbarIcon
-Write-Svg 'META-INF\pluginIcon.svg' $pluginLogo
+Write-Svg 'icons\chatgpt.svg' (Get-ToolbarIcon $lightColor)
+Write-Svg 'icons\chatgpt_dark.svg' (Get-ToolbarIcon $darkColor)
+Write-Svg 'META-INF\pluginIcon.svg' (Get-PluginLogo $lightColor)
+Write-Svg 'META-INF\pluginIcon_dark.svg' (Get-PluginLogo $darkColor)
